@@ -35,6 +35,11 @@
   ::selection { @apply bg-accent text-white; }
 }
 
+.post h2 { @apply mt-12 mb-4 font-display text-[28px] leading-tight font-bold tracking-tight; }
+.post p { @apply mb-5 text-lg leading-[1.75] text-ink-soft; }
+.post pre { @apply my-6 overflow-x-auto rounded-xl bg-ink p-5 font-mono text-[13.5px] leading-relaxed text-[#E6E6E1]; }
+.post :not(pre) > code { @apply rounded bg-placeholder px-1.5 py-0.5 font-mono text-[0.9em] text-ink; }
+
 .js [data-reveal] {
   opacity: 0;
   transform: translateY(24px);

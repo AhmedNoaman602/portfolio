@@ -22,7 +22,7 @@
       <a href="#bug" class="hidden rounded-lg px-3.5 py-2.5 text-[15px] font-medium text-ink-soft transition-colors hover:bg-black/5 hover:text-ink sm:inline-flex">Engineering</a>
       <a href="#writing" class="hidden rounded-lg px-3.5 py-2.5 text-[15px] font-medium text-ink-soft transition-colors hover:bg-black/5 hover:text-ink sm:inline-flex">Writing</a>
       <a href="#about" class="hidden rounded-lg px-3.5 py-2.5 text-[15px] font-medium text-ink-soft transition-colors hover:bg-black/5 hover:text-ink sm:inline-flex">About</a>
-      <a href="#contact" class="ml-2 inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-[15px] font-semibold text-white transition-colors hover:bg-accent-dark">Download CV</a>
+      <a href="/Ahmed_Noaman_CV.pdf" target="_blank" rel="noopener" class="ml-2 inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-[15px] font-semibold text-white transition-colors hover:bg-accent-dark">Download CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>
     </div>
   </nav>
 </header>
@@ -147,24 +147,24 @@
   <section id="bug" aria-labelledby="bug-title" class="mx-auto flex max-w-[1120px] flex-col gap-8 px-6 py-24">
     <div data-reveal class="flex flex-col gap-3">
       <p class="font-mono text-sm font-medium text-accent">A bug I fixed</p>
-      <h2 id="bug-title" class="max-w-[820px] font-display text-[clamp(28px,3.4vw,40px)] leading-[1.15] font-bold tracking-tight">Three screens showed three different amounts for the same customer's debt.</h2>
+      <h2 id="bug-title" class="max-w-[820px] font-display text-[clamp(28px,3.4vw,40px)] leading-[1.15] font-bold tracking-tight">The dashboard and the customer list disagreed about how much customers owed.</h2>
     </div>
     <ol class="flex flex-wrap gap-4">
       <li data-reveal class="flex flex-[1_1_240px] flex-col gap-2 rounded-xl border border-line bg-white p-6">
         <span class="font-mono text-[13px] text-muted">01 · Problem</span>
-        <span>In production, the customer list, the customer page and the invoice screen disagreed on how much a customer owed.</span>
+        <span>In production, the dashboard's "total owed" and the customer list's "outstanding" showed different amounts for the same customers.</span>
       </li>
       <li data-reveal style="--delay:100ms" class="flex flex-[1_1_240px] flex-col gap-2 rounded-xl border border-line bg-white p-6">
         <span class="font-mono text-[13px] text-muted">02 · Cause</span>
-        <span>Three controllers each recomputed the balance with their own formula, and they handled payments and refunds differently.</span>
+        <span>Each controller did its own math. The dashboard subtracted payments from order totals; the customer list netted ledger entries across all customers, so one customer's credit hid another's debt.</span>
       </li>
       <li data-reveal style="--delay:200ms" class="flex flex-[1_1_240px] flex-col gap-2 rounded-xl border border-line bg-white p-6">
         <span class="font-mono text-[13px] text-muted">03 · Fix</span>
-        <span>Moved all balance math into one ledger service with a batch method, and pinned it with feature tests against the DB.</span>
+        <span>Moved the math into LedgerService with one batched method, getBalancesForCustomers, and made every screen call it.</span>
       </li>
       <li data-reveal style="--delay:300ms" class="flex flex-[1_1_240px] flex-col gap-2 rounded-xl border border-line bg-white p-6">
         <span class="font-mono text-[13px] text-muted">04 · Lesson</span>
-        <span>Financial rules get exactly one home. It's now a written architecture decision, so the mistake can't quietly come back.</span>
+        <span>Money rules get exactly one home. It's a written architecture decision now, and later features like credit payouts are tested against that one method.</span>
       </li>
     </ol>
     <a href="#writing" class="group inline-flex min-h-11 items-center gap-2 self-start font-semibold text-accent hover:text-accent-dark">
@@ -183,8 +183,8 @@
         <a href="#writing" class="group -mx-4 flex flex-wrap items-baseline gap-x-8 gap-y-2 rounded-lg px-4 py-6 text-ink transition-colors hover:bg-white">
           <span class="flex-[0_0_120px] font-mono text-[13px] text-muted">[DATE]</span>
           <span class="flex min-w-0 flex-[999_1_480px] flex-col gap-1.5">
-            <span class="font-display text-[22px] leading-snug font-semibold transition-colors group-hover:text-accent">Three screens, three different debts: why money logic needs one home</span>
-            <span class="text-ink-soft">How three controllers disagreed about what a customer owed, how I found it, and the ledger service and tests that keep it from coming back.</span>
+            <span class="font-display text-[22px] leading-snug font-semibold transition-colors group-hover:text-accent">Same customers, different debts: why money logic needs one home</span>
+            <span class="text-ink-soft">How two screens disagreed about what customers owed, why each one was wrong in its own way, and the one ledger method that fixed both.</span>
           </span>
           <span class="font-mono text-[13px] text-muted">[~6 min read]</span>
         </a>
@@ -209,7 +209,7 @@
       <a href="mailto:ahmednoaman002@gmail.com" class="inline-flex min-h-12 items-center rounded-lg bg-accent px-6 font-semibold text-white transition-colors hover:bg-accent-dark">ahmednoaman002@gmail.com</a>
       <a href="https://www.linkedin.com/in/ahmed-noaman-71b22320a" target="_blank" rel="noopener" class="inline-flex min-h-12 items-center rounded-lg border border-line-strong bg-white px-6 font-semibold text-ink transition hover:-translate-y-0.5 hover:shadow-md">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
       <a href="https://github.com/AhmedNoaman602" class="inline-flex min-h-12 items-center rounded-lg border border-line-strong bg-white px-6 font-semibold text-ink transition hover:-translate-y-0.5 hover:shadow-md">GitHub</a>
-      <a href="#contact" class="inline-flex min-h-12 items-center rounded-lg border border-line-strong bg-white px-6 font-semibold text-ink transition hover:-translate-y-0.5 hover:shadow-md">CV (PDF) [LINK]</a>
+      <a href="/Ahmed_Noaman_CV.pdf" target="_blank" rel="noopener" class="inline-flex min-h-12 items-center rounded-lg border border-line-strong bg-white px-6 font-semibold text-ink transition hover:-translate-y-0.5 hover:shadow-md">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
     </div>
   </section>
 
