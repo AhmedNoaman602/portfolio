@@ -10,6 +10,10 @@
   --color-placeholder: #EEEEE9;
   --color-accent: #0B6B58;
   --color-accent-dark: #084F41;
+  --color-on-accent: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-code-bg: #16181D;
+  --color-code-fg: #E6E6E1;
 
   --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Space Grotesk", "Inter", sans-serif;
@@ -29,15 +33,59 @@
   }
 }
 
+:root { color-scheme: light; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0F1114;
+  --color-surface: #171A1F;
+  --color-ink: #ECECE8;
+  --color-ink-soft: #B4B8BF;
+  --color-muted: #8C919A;
+  --color-line: #262A31;
+  --color-line-strong: #353A42;
+  --color-placeholder: #1D2026;
+  --color-accent: #3CC6A3;
+  --color-accent-dark: #6ED8BD;
+  --color-on-accent: #06201A;
+  --color-code-bg: #0A0C0F;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-paper: #0F1114;
+    --color-surface: #171A1F;
+    --color-ink: #ECECE8;
+    --color-ink-soft: #B4B8BF;
+    --color-muted: #8C919A;
+    --color-line: #262A31;
+    --color-line-strong: #353A42;
+    --color-placeholder: #1D2026;
+    --color-accent: #3CC6A3;
+    --color-accent-dark: #6ED8BD;
+    --color-on-accent: #06201A;
+    --color-code-bg: #0A0C0F;
+  }
+}
+
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-  body { @apply bg-paper text-ink font-sans antialiased; }
-  ::selection { @apply bg-accent text-white; }
+  body { @apply bg-paper text-ink font-sans antialiased transition-colors duration-300; }
+  ::selection { @apply bg-accent text-on-accent; }
+}
+
+.theme-icon-dark { display: none; }
+:root[data-theme="dark"] .theme-icon-dark { display: block; }
+:root[data-theme="dark"] .theme-icon-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-dark { display: block; }
+  :root:not([data-theme="light"]) .theme-icon-light { display: none; }
 }
 
 .post h2 { @apply mt-12 mb-4 font-display text-[28px] leading-tight font-bold tracking-tight; }
 .post p { @apply mb-5 text-lg leading-[1.75] text-ink-soft; }
-.post pre { @apply my-6 overflow-x-auto rounded-xl bg-ink p-5 font-mono text-[13.5px] leading-relaxed text-[#E6E6E1]; }
+.post pre { @apply my-6 overflow-x-auto rounded-xl border border-line bg-code-bg p-5 font-mono text-[13.5px] leading-relaxed text-code-fg; }
 .post :not(pre) > code { @apply rounded bg-placeholder px-1.5 py-0.5 font-mono text-[0.9em] text-ink; }
 
 .js [data-reveal] {
