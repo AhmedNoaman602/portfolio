@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ahmed Noaman — Backend Developer</title>
-  <meta name="description" content="Backend developer (Laravel, MySQL, React). Builder of MultiDukkan, a multi-tenant inventory and sales SaaS running in a real shop.">
+  <title>Ahmed Noaman — Software Engineer</title>
+  <meta name="description" content="Software engineer with a backend focus (Laravel, MySQL, React) and LLM features. Builder of MultiDukkan, a multi-tenant inventory and sales SaaS running in a real shop.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,12 +30,13 @@
 <main id="top">
 
   <section class="mx-auto flex max-w-[1120px] flex-col gap-7 px-6 pt-24 pb-24 sm:pt-28">
-    <p class="animate-rise font-mono text-sm tracking-wide text-muted">Backend developer · Laravel · MySQL · React · Egypt</p>
+    <p class="animate-rise font-mono text-sm tracking-wide text-muted">Software engineer · Backend · Laravel · MySQL · React · LLM features · Egypt</p>
     <h1 class="animate-rise max-w-[880px] font-display text-[clamp(40px,6vw,72px)] leading-[1.04] font-bold tracking-[-0.025em] [animation-delay:120ms]">
-      I build backends that keep money and stock
-      <span class="relative inline-block">correct.<span aria-hidden="true" class="animate-draw absolute inset-x-0 -bottom-1 h-[0.1em] origin-left rounded-full bg-accent"></span></span>
+      I build
+      <span class="relative inline-block">reliable<span aria-hidden="true" class="animate-draw absolute inset-x-0 -bottom-1 h-[0.1em] origin-left rounded-full bg-accent"></span></span>
+      software that real businesses run on.
     </h1>
-    <p class="animate-rise max-w-[680px] text-xl leading-relaxed text-ink-soft [animation-delay:240ms]">Since March 2026 I have designed and built MultiDukkan on my own: a multi-tenant SaaS for inventory, sales and customer accounts. It has been running in a real shop since October 2026.</p>
+    <p class="animate-rise max-w-[680px] text-xl leading-relaxed text-ink-soft [animation-delay:240ms]">Since March 2026 I have designed and built MultiDukkan on my own: a multi-tenant SaaS for inventory, sales, customer accounts and returns, with AI features on top. It has been running in a real shop since October 2026.</p>
     <div class="animate-rise flex flex-wrap gap-3 pt-2 [animation-delay:360ms]">
       <a href="#work" class="group inline-flex min-h-12 items-center gap-2.5 rounded-lg bg-accent px-6 font-semibold text-white transition-colors hover:bg-accent-dark">
         Read the case study
@@ -54,7 +55,7 @@
       <div data-reveal class="flex flex-col gap-3">
         <p class="font-mono text-sm font-medium text-accent">Case study</p>
         <h2 id="work-title" class="font-display text-[clamp(32px,4vw,48px)] leading-tight font-bold tracking-tight">MultiDukkan</h2>
-        <p class="max-w-[720px] text-lg text-ink-soft">Multi-store inventory, invoicing, customer accounts, suppliers and returns for small businesses. Laravel REST API and MySQL behind a React frontend.</p>
+        <p class="max-w-[720px] text-lg text-ink-soft">Multi-store inventory, invoicing, customer accounts, suppliers and returns for small businesses, plus LLM-powered sales insights and a stock assistant. Laravel REST API and MySQL behind a React frontend.</p>
       </div>
 
       <div class="flex flex-wrap items-stretch gap-8">
@@ -68,7 +69,7 @@
           </div>
           <div class="flex flex-col gap-0.5 border-b border-line pb-4">
             <dt class="font-mono text-[13px] text-muted">Stack</dt>
-            <dd class="font-semibold">Laravel · MySQL · Sanctum · React · PHPUnit</dd>
+            <dd class="font-semibold">Laravel · MySQL · Sanctum · React · PHPUnit · Prism + Groq (LLM)</dd>
           </div>
           <div class="flex flex-col gap-0.5 border-b border-line pb-4">
             <dt class="font-mono text-[13px] text-muted">Status</dt>
@@ -132,6 +133,11 @@
             <h4 class="text-[19px] font-semibold">Fast on a busy counter</h4>
             <p class="text-base text-ink-soft">N+1 queries removed, batch balance lookups and paginated lists, because the shop owner's first request was speed.</p>
           </article>
+          <article data-reveal class="flex flex-[1_1_320px] flex-col gap-2.5 rounded-xl border border-accent/25 bg-accent/5 p-7 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg hover:shadow-black/5">
+            <p class="font-mono text-[13px] font-medium text-accent">AI features</p>
+            <h4 class="text-[19px] font-semibold">LLM features grounded in the shop's own data</h4>
+            <p class="max-w-[760px] text-base text-ink-soft">Sales insights and a stock assistant using an LLM through Laravel Prism and Groq. The server builds each tenant's sales and stock summary, the assistant only answers stock and price questions, model output is parsed as JSON with a fallback, and low-stock questions are answered straight from the database without the model.</p>
+          </article>
         </div>
       </div>
 
@@ -190,14 +196,15 @@
     <div class="mx-auto flex max-w-[1120px] flex-wrap gap-12 px-6 py-24">
       <h2 data-reveal id="about-title" class="flex-[1_1_240px] font-display text-[clamp(28px,3.4vw,40px)] leading-[1.15] font-bold tracking-tight">About</h2>
       <div data-reveal style="--delay:100ms" class="flex min-w-0 flex-[999_1_520px] flex-col gap-4 text-lg text-ink-soft">
-        <p>I'm a full-stack developer from Egypt who prefers the backend: data models, transactions, APIs and the tests that keep them honest.</p>
-        <p>I learn by shipping. MultiDukkan started as a tool for a real shop, and every feature in it had to survive real invoices, real stock and a real owner asking why a number looks wrong.</p>      </div>
+        <p>I'm a software engineer from Egypt. My strongest side is the backend: data models, transactions, APIs and the tests that keep them honest. I build the frontend too.</p>
+        <p>I learn by shipping. MultiDukkan started as a tool for a real shop, and every feature in it had to survive real invoices, real stock and a real owner asking why a number looks wrong.</p>
+        <p>I'm now growing into AI engineering: adding LLM features to real systems so they're grounded in the business's own data, stay in scope and fail gracefully.</p>      </div>
     </div>
   </section>
 
   <section id="contact" aria-labelledby="contact-title" class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 pt-24 pb-28">
     <h2 data-reveal id="contact-title" class="font-display text-[clamp(32px,4vw,48px)] leading-tight font-bold tracking-tight">Let's talk.</h2>
-    <p data-reveal style="--delay:80ms" class="max-w-[600px] text-lg text-ink-soft">Open to backend and full-stack roles, remote or in Egypt.</p>
+    <p data-reveal style="--delay:80ms" class="max-w-[600px] text-lg text-ink-soft">Open to software engineering roles (backend, full-stack or AI features), remote or in Egypt.</p>
     <div data-reveal style="--delay:160ms" class="flex flex-wrap gap-3">
       <a href="mailto:ahmednoaman002@gmail.com" class="inline-flex min-h-12 items-center rounded-lg bg-accent px-6 font-semibold text-white transition-colors hover:bg-accent-dark">ahmednoaman002@gmail.com</a>
       <a href="https://www.linkedin.com/in/ahmed-noaman-71b22320a" target="_blank" rel="noopener" class="inline-flex min-h-12 items-center rounded-lg border border-line-strong bg-white px-6 font-semibold text-ink transition hover:-translate-y-0.5 hover:shadow-md">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
